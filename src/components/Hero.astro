@@ -2,6 +2,8 @@
 const experienceYears = Math.floor((new Date().getTime() - new Date('2021-09-01').getTime()) / (1000 * 60 * 60 * 24 * 365.25));
 const firstName = "EDGAR";
 const lastName = "MEJÍA V.";
+const holidayCutoff = "2027-01-01T00:00:00-05:00";
+const showHolidayGreeting = Date.now() < Date.parse(holidayCutoff);
 ---
 
 <section id="hero" class="relative flex flex-col justify-between min-h-screen px-(--gutter) pt-24 pb-12 overflow-hidden">
@@ -11,6 +13,26 @@ const lastName = "MEJÍA V.";
     <span class="hidden sm:inline">Software Engineer</span>
     <span>Perú, LATAM</span>
   </div>
+
+  {showHolidayGreeting && (
+    <>
+      <!-- Holiday greeting 2026 (auto-hides in 2027, Peru UTC-5) -->
+      <div id="holiday-greeting-2026" class="mt-4 flex justify-center sm:justify-start" data-reveal>
+        <p
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-(--accent-cyan)/30 bg-(--accent-cyan)/10 text-xs font-mono tracking-wide text-(--text-primary)"
+          role="status"
+        >
+          <span class="text-sm leading-none" aria-hidden="true">✨</span>
+          <span>¡Felices fiestas 2026!</span>
+        </p>
+      </div>
+      <script is:inline define:vars={{ holidayCutoff }}>
+        if (Date.now() >= Date.parse(holidayCutoff)) {
+          document.getElementById('holiday-greeting-2026')?.remove();
+        }
+      </script>
+    </>
+  )}
 
   <!-- Massive name -->
   <div class="flex-1 flex flex-col justify-center py-8">

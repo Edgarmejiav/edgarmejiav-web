@@ -77,7 +77,7 @@ body {
   font-family: 'Archivo', sans-serif;
   font-weight: 800;
   text-transform: uppercase;
-  line-height: 0.85;
+  line-height: 0.94;
   letter-spacing: -0.03em;
   font-size: clamp(60px, 19vw, 280px);
   color: var(--text-primary);
@@ -86,11 +86,13 @@ body {
 .kinetic-name .line-first {
   display: block;
   text-align: left;
+  white-space: nowrap;
 }
 
 .kinetic-name .line-second {
   display: block;
   text-align: right;
+  white-space: nowrap;
 }
 
 /* Individual letter animation */

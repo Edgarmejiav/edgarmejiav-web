@@ -13,13 +13,12 @@ const timeStr = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-di
 <header class="fixed top-0 z-50 w-full transition-all duration-500" id="navbar">
   <div class="max-w-[1400px] mx-auto flex items-center justify-between px-(--gutter) h-16">
     <!-- Logo -->
-    <a href="#hero" class="flex items-center gap-0 group" id="nav-logo">
+    <a href="#hero" class="inline-flex items-baseline gap-1.5 group" id="nav-logo">
       <span class="font-extrabold text-sm uppercase tracking-tight text-(--text-primary)">Edgar</span>
-      <span class="relative inline-flex items-center mx-0.5">
-        <span class="absolute inset-0 bg-(--accent-cyan) rounded-[3px] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
-        <span class="relative text-sm italic font-medium text-(--text-primary) px-1">m</span>
+      <span class="relative inline-flex items-center">
+        <span class="absolute -inset-x-1 inset-y-0 bg-(--accent-cyan) rounded-[3px] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        <span class="relative text-sm italic font-medium text-(--text-primary) group-hover:text-black transition-colors duration-300">Mejía</span>
       </span>
-      <span class="font-normal text-sm text-(--text-primary)">ejía</span>
     </a>
 
     <!-- Status (location + time) -->

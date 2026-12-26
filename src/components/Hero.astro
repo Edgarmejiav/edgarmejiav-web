@@ -1,5 +1,4 @@
 ---
-const experienceYears = Math.floor((new Date().getTime() - new Date('2021-09-01').getTime()) / (1000 * 60 * 60 * 24 * 365.25));
 const firstName = "EDGAR";
 const lastName = "MEJÍA V.";
 const holidayCutoff = "2027-01-01T00:00:00-05:00";
@@ -113,17 +112,4 @@ const showHolidayGreeting = Date.now() < Date.parse(holidayCutoff);
   }
 
   typeEffect();
-
-  // Reveal animation observer
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  document.querySelectorAll('[data-reveal]').forEach(el => {
-    revealObserver.observe(el);
-  });
 </script>

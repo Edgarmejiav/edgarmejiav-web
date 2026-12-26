@@ -371,3 +371,41 @@ body {
   left: 16px;
   top: 16px;
 }
+
+/* ─── Reduced Motion (toggle + OS preference) ────────────── */
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.reduce-motion .marquee__track {
+  animation: none !important;
+}
+
+html.reduce-motion [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee__track,
+  .kinetic__letter,
+  .animate-blink {
+    animation: none !important;
+  }
+
+  .kinetic__letter,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

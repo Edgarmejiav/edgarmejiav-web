@@ -1,7 +1,6 @@
 ---
 import data from '../data.json';
 import IconGitHubSmall from './icons/IconGitHubSmall.astro';
-import IconLinkSmall from './icons/IconLinkSmall.astro';
 
 const slugify = (str: string) =>
   str
@@ -286,9 +285,14 @@ const projects = data.map((item, idx) => {
 
     // Stack pills
     if (previewStack) {
-      previewStack.innerHTML = p.stack
-        .map(s => `<span class="font-mono text-xs uppercase tracking-wider text-(--text-secondary) bg-white/3 border border-(--border-color) px-2.5 py-1 rounded-md">${s}</span>`)
-        .join("");
+      previewStack.replaceChildren(
+        ...p.stack.map((s) => {
+          const span = document.createElement('span');
+          span.className = 'font-mono text-xs uppercase tracking-wider text-(--text-secondary) bg-white/3 border border-(--border-color) px-2.5 py-1 rounded-md';
+          span.textContent = s;
+          return span;
+        })
+      );
     }
 
     // Buttons
